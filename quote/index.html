@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>起点 · 家庭医疗险方案生成器</title>
+<link rel="stylesheet" href="styles.css?v=33">
+<script src="vendor/html2canvas.min.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script>
+/* 兜底：万一本地导出库缺失（如直接拷了 index.html 单文件），再走公共 CDN */
+(function(){
+  var tries=[['html2canvas','vendor/html2canvas.min.js','https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'],
+             ['jspdf','vendor/jspdf.umd.min.js','https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js']];
+  try{
+    if(typeof html2canvas==='undefined'){ document.write('<script src="'+tries[0][2]+'"><\/script>'); }
+    if(!window.jspdf){ document.write('<script src="'+tries[1][2]+'"><\/script>'); }
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="seal">起<br>点</div>
+    <div><b>方案生成器</b><small>QIDIAN · 家庭医疗险方案</small></div>
+  </div>
+  <div class="steps" id="steps">
+    <button data-tab="plan" class="on">① 配方案</button>
+    <button data-tab="export">② 看对比 · 出图</button>
+  </div>
+  <button class="link" id="btnHistory">历史方案</button>
+  <div class="uithemes" id="themes"><span class="lb">界面配色</span><span class="nm" id="themeName">墨玉（默认）</span></div>
+  <div class="ver" id="ver"></div>
+</header>
+
+<main class="wrap">
+  <section id="tabPlan">
+    <div class="sec sign" id="signBox">
+      <div class="sh"><h2>出图落款</h2><span class="tag">客户会看到</span><span class="muted">每张图、PDF、HTML 底部都写这一行；填一次，这台设备一直记着</span></div>
+      <div class="rows">
+        <div><label>事务所／团队</label><input id="sOrg" placeholder="如：XX保险经纪"></div>
+        <div><label>顾问姓名</label><input id="sName" placeholder="你的名字"></div>
+        <div><label>联系方式（可空）</label><input id="sContact" placeholder="微信号或电话"></div>
+      </div>
+      <div class="preview">图上会写：<b id="signPreview">（还没填）</b></div>
+      <div class="warn" id="signWarn">先填你的落款：事务所和顾问姓名会写在每张图底部，客户靠它认出是你做的方案</div>
+    </div>
+
+    <div class="sec">
+      <div class="sh"><h2>家庭成员与方案<i>STEP 1</i></h2><span class="muted">每人一行、每个方案一列；点格子选产品，或把下面的产品卡拖进格子</span></div>
+      <div id="tblHost"></div>
+      <div class="actions">
+        <label class="samepol"><input type="checkbox" id="samepol" checked>全家在同一张保单投保（同一个投保人）</label>
+        <span class="muted">默认按同一张保单算家庭折扣；分开投保就取消勾选</span>
+        <span class="grow"></span>
+        <button class="btn sm" id="addMember">＋ 成员</button>
+        <button class="btn sm" id="addPlan">＋ 方案</button>
+        <button class="btn sm" id="delPlan">－ 方案</button>
+        <button class="btn sm" id="copyPlan">方案一复制到其他方案</button>
+        <button class="btn pri" id="goExport">下一步：看对比、出图 →</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sh"><h2>产品库<i>PRODUCTS</i></h2><span class="muted" id="libCount"></span></div>
+      <div class="lbar">
+        <div class="chips" id="libCats"></div>
+        <div class="search"><input id="libSearch" placeholder="搜产品或保险公司"></div>
+      </div>
+      <div class="lbar"><span class="muted">只看：</span><div class="chips" id="libTags"></div></div>
+      <div id="libHost"></div>
+    </div>
+  </section>
+
+  <section id="tabExport" hidden>
+    <div class="ctools">
+      <div class="panel" id="panel"></div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+</main>
+
+<div id="ovlHost"></div>
+<script src="data.js?v=6"></script>
+<script src="renew.js?v=7"></script>
+<script src="renew-extra.js?v=6"></script>
+<script src="extra.js?v=2"></script>
+<script src="products-extra.js?v=3"></script>
+<script src="products-long.js?v=4"></script>
+<script src="products-sync.js?v=2"></script>
+<script src="products-notes.js?v=1"></script>
+<script src="app.js?v=39"></script>
+</body>
+</html>
