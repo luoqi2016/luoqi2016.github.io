@@ -31,7 +31,7 @@
     box.classList.add('off');
     setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); }, 200);
     var s = document.createElement('script');
-    s.src = 'app.js?v=40';
+    s.src = 'app.js?v=966734f9';
     s.async = false;
     s.onerror = function () { alert('页面脚本加载失败，请刷新重试'); };
     document.body.appendChild(s);
