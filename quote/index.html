@@ -20,6 +20,32 @@
 </script>
 </head>
 <body>
+<style>
+#qdLock{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#F5F1E8;padding:24px;transition:opacity .2s ease}
+#qdLock.off{opacity:0;pointer-events:none}
+#qdLock .lk-card{width:100%;max-width:352px;background:#FFFDF8;border:1px solid #E7DECC;border-radius:16px;padding:32px 26px 22px;box-shadow:0 18px 48px rgba(38,35,31,.10);text-align:center}
+#qdLock .lk-seal{width:44px;height:44px;margin:0 auto 14px;border-radius:50%;background:#232B27;color:#C9AB6E;display:flex;align-items:center;justify-content:center;font:16px/1 Georgia,serif}
+#qdLock h1{margin:0 0 6px;font:17px/1.4 "Songti SC","STSong","Noto Serif SC",serif;color:#26231F;letter-spacing:.02em}
+#qdLock .lk-sub{margin:0 0 22px;color:#8B8272;font-size:12px;letter-spacing:.06em}
+#qdLock input{width:100%;height:42px;border:1px solid #E7DECC;border-radius:10px;background:#fff;padding:0 12px;font-size:14px;outline:none;transition:border-color .15s;color:#26231F}
+#qdLock input:focus{border-color:#B99655}
+#qdLock button{width:100%;height:42px;margin-top:12px;border:0;border-radius:10px;background:#232B27;color:#F2ECDE;font-size:14px;letter-spacing:.12em;cursor:pointer;transition:background .15s}
+#qdLock button:hover{background:#2E3A33}
+#qdLock button:disabled{opacity:.6;cursor:default}
+#qdLock .lk-msg{min-height:18px;margin-top:12px;font-size:12px;color:#AF4A37}
+#qdLock .lk-foot{margin-top:16px;font-size:11px;color:#B3A895;letter-spacing:.05em}
+</style>
+<div id="qdLock">
+  <div class="lk-card">
+    <div class="lk-seal">起</div>
+    <h1>家庭医疗险方案生成器</h1>
+    <p class="lk-sub">请输入访问密码</p>
+    <input id="qdLockPass" type="password" autocomplete="current-password" placeholder="访问密码" autocapitalize="off" spellcheck="false">
+    <button id="qdLockBtn">进 入</button>
+    <div class="lk-msg" id="qdLockMsg"></div>
+    <div class="lk-foot">内部工具 · 请勿外传</div>
+  </div>
+</div>
 <header class="top">
   <div class="brand">
     <div class="seal">起<br>点</div>
@@ -82,14 +108,7 @@
 </main>
 
 <div id="ovlHost"></div>
-<script src="data.js?v=6"></script>
-<script src="renew.js?v=7"></script>
-<script src="renew-extra.js?v=6"></script>
-<script src="extra.js?v=2"></script>
-<script src="products-extra.js?v=3"></script>
-<script src="products-long.js?v=4"></script>
-<script src="products-sync.js?v=2"></script>
-<script src="products-notes.js?v=1"></script>
-<script src="app.js?v=39"></script>
+<script src="lockdata.js?v=2"></script>
+<script src="boot.js?v=2"></script>
 </body>
 </html>
